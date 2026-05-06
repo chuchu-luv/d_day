@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>충남 장학사 D-day 학습 계획표</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@400;700&display=swap');
+
+  :root {
+    --navy: #0d2240;
+    --blue: #1a4a8a;
+    --sky: #2e7dd1;
+    --gold: #c9a227;
+    --amber: #f0c040;
+    --mint: #2cb5a0;
+    --rose: #c94040;
+    --bg: #f5f3ee;
+    --white: #ffffff;
+    --gray: #8a8a8a;
+    --light: #e8e3d8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+
+  /* 헤더 */
+  header {
+    background: var(--navy);
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: rgba(201,162,39,0.12);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; left: 40%;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(46,125,209,0.15);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.6rem;
+  }
+  .badge {
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 900;
+    font-size: 0.75rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+  }
+  h1 {
+    color: var(--white);
+    font-family: 'Noto Serif KR', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.3;
+    position: relative; z-index: 1;
+  }
+  h1 span { color: var(--amber); }
+  .sub {
+    color: rgba(255,255,255,0.55);
+    font-size: 0.82rem;
+    margin-top: 0.5rem;
+    position: relative; z-index: 1;
+  }
+
+  /* 비전 바 */
+  .vision-bar {
+    background: linear-gradient(90deg, var(--blue), var(--sky));
+    color: white;
+    padding: 0.7rem 1.5rem;
+    font-size: 0.82rem;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.6;
+  }
+  .vision-bar strong { color: var(--amber); }
+
+  /* 본문 */
+  main { padding: 1.2rem 1rem 3rem; max-width: 900px; margin: 0 auto; }
+
+  /* 안내 카드 */
+  .guide-box {
+    background: var(--white);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.83rem;
+    color: #444;
+    line-height: 1.7;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .guide-box strong { color: var(--navy); }
+
+  /* 주제 카드 */
+  .week-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin: 1.8rem 0 0.7rem;
+    padding-left: 0.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .week-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--light);
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 10px;
+    margin-bottom: 0.9rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .card:hover {
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    transform: translateY(-1px);
+  }
+  .card-header {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+  .day-num {
+    background: var(--navy);
+    color: var(--white);
+    font-weight: 900;
+    font-size: 1.1rem;
+    min-width: 54px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 0.5rem;
+    flex-shrink: 0;
+  }
+  .day-num .d { font-size: 0.62rem; font-weight: 400; color: rgba(255,255,255,0.5); margin-bottom: 1px; }
+  .card-title-area {
+    flex: 1;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid transparent;
+  }
+  .card.open .card-title-area { border-bottom-color: var(--light); }
+  .topic-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 10px;
+    margin-bottom: 0.35rem;
+    display: inline-block;
+    letter-spacing: 0.03em;
+  }
+  .card-title {
+    font-size: 0.97rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+  .card-keywords {
+    font-size: 0.73rem;
+    color: var(--gray);
+    margin-top: 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toggle-btn {
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    color: var(--gray);
+    font-size: 1.2rem;
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+  .card.open .toggle-btn { transform: rotate(180deg); }
+
+  /* 카드 바디 */
+  .card-body {
+    display: none;
+    padding: 1rem 1.1rem 1.2rem;
+  }
+  .card.open .card-body { display: block; }
+
+  .section-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--sky);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    margin-top: 0.9rem;
+    border-bottom: 1px solid #e0e8f5;
+    padding-bottom: 0.25rem;
+  }
+  .section-title:first-child { margin-top: 0; }
+
+  .keyword-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.2rem;
+  }
+  .kw {
+    background: #eef4fc;
+    color: var(--blue);
+    font-size: 0.76rem;
+    font-weight: 500;
+    padding: 0.25rem 0.65rem;
+    border-radius: 20px;
+    border: 1px solid #cdddf5;
+  }
+  .kw.star {
+    background: #fff8e0;
+    color: #7a5a00;
+    border-color: #e8c94a;
+  }
+  .kw.program {
+    background: #f0faf7;
+    color: #1a6e5c;
+    border-color: #a0d9cb;
+  }
+
+  .policy-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+  .policy-box {
+    background: #f7f9fc;
+    border-radius: 6px;
+    padding: 0.6rem 0.7rem;
+    font-size: 0.76rem;
+    border-top: 3px solid var(--sky);
+  }
+  .policy-box .pb-label {
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 0.72rem;
+    margin-bottom: 0.3rem;
+  }
+  .policy-box .pb-items {
+    color: #555;
+    line-height: 1.6;
+  }
+
+  .support-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .support-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.79rem;
+    line-height: 1.5;
+    color: #3a3a3a;
+  }
+  .support-num {
+    background: var(--navy);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    min-width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .support-item strong { color: var(--navy); }
+
+  .phrase-box {
+    background: linear-gradient(135deg, #f8f4eb, #fdf9f0);
+    border: 1px solid #e8d898;
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    font-size: 0.8rem;
+    color: #5a4a10;
+    line-height: 1.75;
+    font-style: italic;
+    margin-top: 0.3rem;
+  }
+  .phrase-box::before { content: '💬 '; font-style: normal; }
+
+  /* 색상 그룹 */
+  .g1 .day-num { background: #1a4a8a; }
+  .g1 .topic-badge { background: #dce8f8; color: #1a4a8a; }
+  .g2 .day-num { background: #2e7dd1; }
+  .g2 .topic-badge { background: #d8edf8; color: #1a5a99; }
+  .g3 .day-num { background: #2cb5a0; }
+  .g3 .topic-badge { background: #d5f3ee; color: #1a7a6a; }
+  .g4 .day-num { background: #7a4ac9; }
+  .g4 .topic-badge { background: #ede5fa; color: #5a2aaa; }
+  .g5 .day-num { background: #c9602a; }
+  .g5 .topic-badge { background: #faeada; color: #9a3a10; }
+
+  /* 마무리 바 */
+  .footer-bar {
+    background: var(--navy);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 1.2rem;
+    font-size: 0.8rem;
+    line-height: 1.8;
+    margin-top: 2rem;
+  }
+  .footer-bar strong { color: var(--amber); }
+
+  @media (max-width: 500px) {
+    .policy-row { grid-template-columns: 1fr; }
+    h1 { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="badge" id="dday-badge">D-?</div>
+    <div class="badge" style="background:#2e7dd1;color:white;">2026 충남교육</div>
+  </div>
+  <h1>장학사 선발 시험<br><span id="dday-title">D-day 완성</span> 학습 계획표</h1>
+  <p class="sub">논술 · 실무 주제별 핵심 키워드 & 정책 정리 · 시험일: 2026.05.30</p>
+</header>
+
+<div class="vision-bar">
+  <span>비전: <strong>「행복한 학교 학생중심 충남교육」</strong></span>
+  <span>지표: <strong>「삶의 주체로 함께 성장하는 세계시민」</strong></span>
+  <span>목표: <strong>「협력적 주도성 확산으로 지속가능한 미래교육 실현」</strong></span>
+</div>
+
+<main>
+
+<div class="guide-box">
+  ✅ <strong>사용법:</strong> 각 카드를 탭/클릭하면 핵심 키워드, 3대 정책방향, 5대 지원방안이 펼쳐집니다.<br>
+  ⭐ <strong>★ 표시 키워드</strong>는 채점 시 반드시 들어가야 할 핵심 고유명사입니다.<br>
+  🟢 <strong>프로그램명</strong>은 논술에 자연스럽게 녹여 쓰세요.
+</div>
+
+<!-- ===== 1주차 ===== -->
+<div class="week-label">📘 1주차 — 행복교육 · 인성 · 학력 · 교육과정</div>
+
+<!-- DAY 1 -->
+<div class="card g1" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>1</div>
+    <div class="card-title-area">
+      <div class="topic-badge">인성교육 · 생활교육</div>
+      <div class="card-title">참된 마음과 삶을 키워가는 인성교육</div>
+      <div class="card-keywords">도덕적 인성 · 시민적 인성 · 빛깔 있는 우리학교 · 마주 대화의 날</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 핵심 키워드</div>
+    <div class="keyword-grid">
+      <span class="kw star">도덕적 인성</span><span class="kw star">시민적 인성</span>
+      <span class="kw star">빛깔 있는 우리학교 인성교육</span><span class="kw star">마주 대화의 날</span>
+      <span class="kw">따뜻한 말 한마디</span><span class="kw">회복적 생활교육</span>
+      <span class="kw">관계보듬교실</span><span class="kw">생명존중교육</span>
+      <span class="kw program">인성교육 현장지원단</span><span class="kw program">인성교육 이끎학교</span>
+      <span class="kw program">인성교육 주간</span><span class="kw program">인성실천사례연구발표대회</span>
+    </div>
+    <div class="section-title">🔷 3대 정책 방향</div>
+    <div class="policy-row">
+      <div class="policy-box">
+        <div class="pb-label">첫째: 학교 기반 강화</div>
+        <div class="pb-items">인성교육계획 수립·운영<br>인성교육 이끎학교<br>교원 연수(연 1시간 이상)<br>인성 핵심역량 교육과정 편성</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">둘째: 학생 참여 활성화</div>
+        <div class="pb-items">인성·행복놀이 한마당<br>학생 인성동아리<br>쉼과 놀이 있는 학교문화<br>디지털 시민성 교육</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">셋째: 교육공동체 연계</div>
+        <div class="pb-items">마주 대화의 날 운영<br>학부모 인성교육 역량 강화<br>지역자원 활용 프로그램<br>서원·향교 연계 체험</div>
+      </div>
+    </div>
+    <div class="section-title">🔶 5대 지원방안</div>
+    <div class="support-list">
+      <div class="support-item"><div class="support-num">1</div><span><strong>기반 조성:</strong> 인성교육 이끎학교 지정, 현장지원단 구성으로 학교별 편차 해소</span></div>
+      <div class="support-item"><div class="support-num">2</div><span><strong>교육과정 연계:</strong> 교과·창의적 체험활동에 인성교육 요소(책임·존중·소통) 반영</span></div>
+      <div class="support-item"><div class="support-num">3</div><span><strong>학생 주도성:</strong> 학생 인성동아리·인성 한마당으로 실천역량 내면화</span></div>
+      <div class="support-item"><div class="support-num">4</div><span><strong>교원 역량:</strong> 관계보듬교실 배움자리, 연간 1시간 이상 인성교육 연수 의무화</span></div>
+      <div class="support-item"><div class="support-num">5</div><span><strong>지역 협력:</strong> 마주 대화의 날·학부모 교육으로 가정-학교-마을 연계 인성생태계 구축</span></div>
+    </div>
+    <div class="phrase-box">
+      "AI와 디지털 대전환 시대, 기술이 대체할 수 없는 인간 고유의 책임·존중·배려·소통 역량이 더욱 중요해지고 있다."
+    </div>
+  </div>
+</div>
+
+<!-- DAY 2 -->
+<div class="card g1" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>2</div>
+    <div class="card-title-area">
+      <div class="topic-badge">기초학력 · 맞춤학력</div>
+      <div class="card-title">배움의 기초를 세우는 맞춤학력 책임교육</div>
+      <div class="card-keywords">충남온학력 3단계 지원망 · 두드림학교 · 온채움 · 책임교육학년제</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 핵심 키워드</div>
+    <div class="keyword-grid">
+      <span class="kw star">충남온학력 3단계 지원망(교실·학교·학교 밖)</span>
+      <span class="kw star">진단-선정-지원 체계</span>
+      <span class="kw star">온채움</span><span class="kw star">온한글</span><span class="kw star">온평가</span>
+      <span class="kw program">두드림학교</span><span class="kw program">책임교육학년제</span>
+      <span class="kw program">온채움 선생님</span><span class="kw program">학습종합클리닉센터</span>
+      <span class="kw program">꿈키움교실</span><span class="kw program">라온배움교실</span>
+      <span class="kw">1교실 2교사제</span><span class="kw">학습지원 담당교원</span>
+      <span class="kw">학습도약 계절학기</span><span class="kw">읽기곤란·경계선지능 학생 지원</span>
+    </div>
+    <div class="section-title">🔷 3대 정책 방향</div>
+    <div class="policy-row">
+      <div class="policy-box">
+        <div class="pb-label">첫째: 진단-지원 체계</div>
+        <div class="pb-items">학습지원 담당교원 지정<br>지원협의회 구성<br>온채움·온한글 시스템 활용<br>기초학력 진단·향상도 검사</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">둘째: 맞춤형 학습지원</div>
+        <div class="pb-items">두드림학교 운영<br>책임교육학년제(초1~2)<br>온채움 선생님 배치<br>학습도약 계절학기</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">셋째: 전문적 지원체계</div>
+        <div class="pb-items">학습종합클리닉센터<br>꿈키움교실·라온배움교실<br>읽기곤란·경계선지능 지원<br>대학 연계 멘토링</div>
+      </div>
+    </div>
+    <div class="section-title">🔶 5대 지원방안</div>
+    <div class="support-list">
+      <div class="support-item"><div class="support-num">1</div><span><strong>기반 조성:</strong> 학습지원 담당교원 역할 명확화, 지원협의회·온시스템 데이터 기반 체계 강화</span></div>
+      <div class="support-item"><div class="support-num">2</div><span><strong>교육과정 연계:</strong> 책임교육학년제·1교실 2교사제로 정규수업 내 기초학력 지도 강화</span></div>
+      <div class="support-item"><div class="support-num">3</div><span><strong>학생 주도성:</strong> 온평가 활용 자기주도 학습 활성화, 학생 맞춤형 피드백 제공</span></div>
+      <div class="support-item"><div class="support-num">4</div><span><strong>교원 역량:</strong> 문해력 전문가 과정·진단 도구 활용 역량 강화 연수 체계화</span></div>
+      <div class="support-item"><div class="support-num">5</div><span><strong>지역 협력:</strong> 학습종합클리닉센터·대학 연계로 복합 요인 학생 전문 지원 확대</span></div>
+    </div>
+    <div class="phrase-box">
+      "단 한 명의 아이도 포기하지 않는 교육" — 모든 학생의 학습권 보장은 공교육의 가장 본질적인 책무이다.
+    </div>
+  </div>
+</div>
+
+<!-- DAY 3 -->
+<div class="card g1" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>3</div>
+    <div class="card-title-area">
+      <div class="topic-badge">교육과정 · 수업 · 평가</div>
+      <div class="card-title">미래형 교육과정·수업·평가 혁신으로 미래역량 함양</div>
+      <div class="card-keywords">고교학점제 · IB · 과정중심평가 · 배움중심수업 · 혁신미래학교</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 핵심 키워드</div>
+    <div class="keyword-grid">
+      <span class="kw star">고교학점제</span><span class="kw star">충남형 IB학교</span>
+      <span class="kw star">과정중심평가</span><span class="kw star">배움중심수업</span>
+      <span class="kw star">협력적 주도성</span><span class="kw star">학생 주도성</span>
+      <span class="kw program">혁신미래학교</span><span class="kw program">충남온라인학교</span>
+      <span class="kw program">충남온수업 어울림 한마당</span>
+      <span class="kw program">자율성장 공개의 날</span>
+      <span class="kw">자유학기-진로연계교육</span><span class="kw">2022 개정 교육과정</span>
+      <span class="kw">충남미래교육 2030</span><span class="kw">5대 전환과제</span>
+    </div>
+    <div class="section-title">🔷 3대 정책 방향</div>
+    <div class="policy-row">
+      <div class="policy-box">
+        <div class="pb-label">첫째: 교육과정 자율화</div>
+        <div class="pb-items">고교학점제 전면 시행<br>충남형 IB학교 운영<br>자유학기-진로연계교육<br>충남온라인학교 운영</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">둘째: 수업 혁신</div>
+        <div class="pb-items">배움중심수업 나눔 문화<br>혁신미래학교 공감주간<br>자율성장 공개의 날<br>충남온수업 어울림 한마당</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">셋째: 평가 혁신</div>
+        <div class="pb-items">과정중심평가 체계 강화<br>손글씨 기반 AI 서논술형 환류 시스템<br>학생 성장 기록 내실화<br>공정하고 신뢰도 높은 평가</div>
+      </div>
+    </div>
+    <div class="section-title">🔶 5대 지원방안</div>
+    <div class="support-list">
+      <div class="support-item"><div class="support-num">1</div><span><strong>기반 조성:</strong> 충남미래교육 2030 5대 전환과제(교육과정·공간·생태·디지털·교육협력) 추진 기반 구축</span></div>
+      <div class="support-item"><div class="support-num">2</div><span><strong>교육과정 연계:</strong> 2022 개정 교육과정 기반 학생 맞춤형 교육과정 편성·운영 지원</span></div>
+      <div class="support-item"><div class="support-num">3</div><span><strong>학생 주도성:</strong> 고교학점제·IB 교육과정으로 학생이 스스로 설계하는 배움 실현</span></div>
+      <div class="support-item"><div class="support-num">4</div><span><strong>교원 역량:</strong> 배움중심수업 나눔 문화 정착, 교원 공동 교육과정 설계 역량 강화</span></div>
+      <div class="support-item"><div class="support-num">5</div><span><strong>지역 협력:</strong> 충남온라인학교·교육특구로 농어촌 학생 교육 기회 균등 보장</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 4 -->
+<div class="card g2" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>4</div>
+    <div class="card-title-area">
+      <div class="topic-badge">독서 · 문해력 · 인문교육</div>
+      <div class="card-title">삶의 힘을 키우는 독서·인문교육으로 자기주도성 신장</div>
+      <div class="card-keywords">온독 · 온독지수 · 사고도구어 · 학교도서관 · 인문소양</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 핵심 키워드</div>
+    <div class="keyword-grid">
+      <span class="kw star">온독(溫讀)</span><span class="kw star">온독지수</span>
+      <span class="kw star">사고도구어</span><span class="kw star">온생각 시스템</span>
+      <span class="kw">독서교육 종합시스템</span><span class="kw">학교도서관 활성화</span>
+      <span class="kw">인문학적 상상력</span><span class="kw">문해력</span>
+      <span class="kw program">독서토론교육</span><span class="kw program">인문소양교육</span>
+      <span class="kw program">책 읽는 충남</span>
+    </div>
+    <div class="section-title">🔷 3대 정책 방향</div>
+    <div class="policy-row">
+      <div class="policy-box">
+        <div class="pb-label">첫째: 과학적 문해력 기반</div>
+        <div class="pb-items">온독 시스템 운영<br>사고도구어 기반 독서지수<br>온생각 자기주도 학습<br>문해력 진단·지원 강화</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">둘째: 독서교육 내실화</div>
+        <div class="pb-items">학교도서관 활성화<br>독서토론교육 확대<br>책 읽는 충남 캠페인<br>교육과정 연계 독서수업</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">셋째: 인문소양 강화</div>
+        <div class="pb-items">인문학적 상상력 함양<br>삶의 의미 성찰 교육<br>인문소양교육 프로그램<br>글쓰기 능력 향상</div>
+      </div>
+    </div>
+    <div class="section-title">🔶 5대 지원방안</div>
+    <div class="support-list">
+      <div class="support-item"><div class="support-num">1</div><span><strong>기반 조성:</strong> 온독 시스템 고도화, 사고도구어 기반 과학적 문해력 진단체계 구축</span></div>
+      <div class="support-item"><div class="support-num">2</div><span><strong>교육과정 연계:</strong> 모든 교과에서 독서·인문교육 연계, 독서수업의 일상화</span></div>
+      <div class="support-item"><div class="support-num">3</div><span><strong>학생 주도성:</strong> 독서동아리·독서토론 활성화로 학생 스스로 탐구하는 문화 조성</span></div>
+      <div class="support-item"><div class="support-num">4</div><span><strong>교원 역량:</strong> 문해력 지도 전문가 과정 확대, 독서수업 설계 역량 강화</span></div>
+      <div class="support-item"><div class="support-num">5</div><span><strong>지역 협력:</strong> 공공도서관·지역 인문자원 연계 독서·인문교육 생태계 확장</span></div>
+    </div>
+    <div class="phrase-box">
+      "지식의 습득을 넘어 스스로 사고하고 판단하는 능력이 중요한 시대" — 독서는 삶의 힘을 키우는 가장 본질적인 교육이다.
+    </div>
+  </div>
+</div>
+
+<!-- DAY 5 -->
+<div class="card g2" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>5</div>
+    <div class="card-title-area">
+      <div class="topic-badge">민주시민교육 · 학생자치</div>
+      <div class="card-title">공공의 가치를 실현하는 민주시민·학생자치교육</div>
+      <div class="card-keywords">민주학교 · 학생참여예산제 · 충남형 학교민주주의 지수 · 미디어 문해교육</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 핵심 키워드</div>
+    <div class="keyword-grid">
+      <span class="kw star">민주학교</span><span class="kw star">충남형 학교민주주의 지수</span>
+      <span class="kw star">학생참여예산제(학교기본운영비 1%)</span>
+      <span class="kw star">미디어 문해교육</span>
+      <span class="kw program">충남 시·군 학생회 연합회</span>
+      <span class="kw program">학생회 공약이행 지원사업</span>
+      <span class="kw program">학생자치 교사·학생지원단</span>
+      <span class="kw program">충남 학생원탁토론회</span>
+      <span class="kw">헌법교육</span><span class="kw">토의·토론교육</span>
+      <span class="kw">사회참여 학생동아리</span><span class="kw">시민성 함양</span>
+    </div>
+    <div class="section-title">🔷 3대 정책 방향</div>
+    <div class="policy-row">
+      <div class="policy-box">
+        <div class="pb-label">첫째: 교육과정 연계 민주시민교육</div>
+        <div class="pb-items">민주학교 운영(50교)<br>헌법·토의토론교육 자료 개발<br>참정권 교육 지원<br>사회참여 학생동아리(15개)</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">둘째: 학생자치 활성화</div>
+        <div class="pb-items">학급회·학생회 정기 운영<br>학생참여예산제(1%)<br>충남 학생원탁토론회<br>학생회 공약이행 지원(100교)</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">셋째: 민주적 학교문화 확산</div>
+        <div class="pb-items">충남형 학교민주주의 지수<br>미디어 문해교육(400학급)<br>교육공동체 토론회<br>학생자치지원단 운영</div>
+      </div>
+    </div>
+    <div class="section-title">🔶 5대 지원방안</div>
+    <div class="support-list">
+      <div class="support-item"><div class="support-num">1</div><span><strong>기반 조성:</strong> 충남형 학교민주주의 지수 진단·활용으로 민주적 학교문화 수준 측정·개선</span></div>
+      <div class="support-item"><div class="support-num">2</div><span><strong>교육과정 연계:</strong> 교과·창의적 체험활동·계기교육 연계 민주시민교육 활성화</span></div>
+      <div class="support-item"><div class="support-num">3</div><span><strong>학생 주도성:</strong> 학생참여예산제·학생회 공약이행 지원으로 실질적 자치 실현</span></div>
+      <div class="support-item"><div class="support-num">4</div><span><strong>교원 역량:</strong> 민주시민교육 교사지원단(50명) 운영, 미디어 문해교육 연수 강화</span></div>
+      <div class="support-item"><div class="support-num">5</div><span><strong>지역 협력:</strong> 충남 학생원탁토론회·시·군 학생회 연합으로 지역 민주시민 역량 확산</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 2주차 ===== -->
+<div class="week-label">📗 2주차 — 미래교육 · AI · 환경 · 진로 · 돌봄</div>
+
+<!-- DAY 6 -->
+<div class="card g3" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>6</div>
+    <div class="card-title-area">
+      <div class="topic-badge">AI · 디지털교육</div>
+      <div class="card-title">AI 기반 학습 혁신과 충남형 인공지능교육 안착</div>
+      <div class="card-keywords">마주온 · 마주온 톡톡 · 충남형 인공지능학교 · 인수레</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 핵심 키워드</div>
+    <div class="keyword-grid">
+      <span class="kw star">마주온(충남 미래교육통합플랫폼)</span>
+      <span class="kw star">마주온 톡톡(충남형 생성형 AI)</span>
+      <span class="kw star">충남형 인공지능학교(350교)</span>
+      <span class="kw star">인수레(메타버스 기반 에듀테크 실증시스템)</span>
+      <span class="kw star">손글씨 기반 AI 서논술형 환류 시스템</span>
+      <span class="kw program">AI 중점학교</span><span class="kw program">AI 정보교육 이끎학교</span>
+      <span class="kw program">충남형 AI교육특화도시</span>
+      <span class="kw program">AI 학습공동체</span>
+      <span class="kw">AI 이해·활용·융합·윤리교육</span>
+      <span class="kw">AI 리터러시</span><span class="kw">디지털 소양</span>
+      <span class="kw">마주온 교육데이터 분석 시스템</span>
+    </div>
+    <div class="section-title">🔷 3대 정책 방향</div>
+    <div class="policy-row">
+      <div class="policy-box">
+        <div class="pb-label">첫째: AI 교육과정 구축</div>
+        <div class="pb-items">초·중·고 연계 AI융합교육과정<br>충남형 인공지능학교 운영<br>AI 중점학교 운영<br>피지컬컴퓨팅 교구 활용</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">둘째: 마주온 기반 수업혁신</div>
+        <div class="pb-items">마주온 톡톡 생성형 AI<br>손글씨 AI 서논술 환류<br>교육데이터 분석 시스템<br>인수레 메타버스 활용</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">셋째: AI 역량 강화</div>
+        <div class="pb-items">AI 융합교육 대학원(5개)<br>충남 정보교육지원단(300명)<br>AI 학습공동체(50팀)<br>학생 코딩 한마당</div>
+      </div>
+    </div>
+    <div class="section-title">🔶 5대 지원방안</div>
+    <div class="support-list">
+      <div class="support-item"><div class="support-num">1</div><span><strong>기반 조성:</strong> 마주온 미래교육통합플랫폼 고도화, AI교육체험센터 구축(15개 시·군)</span></div>
+      <div class="support-item"><div class="support-num">2</div><span><strong>교육과정 연계:</strong> 모든 교사·학생·교과에서 AI융합교육 실현, 인수레 활용 수업 확대</span></div>
+      <div class="support-item"><div class="support-num">3</div><span><strong>학생 주도성:</strong> 학생 코딩 한마당·AI 자율동아리로 창의적 문제해결 역량 함양</span></div>
+      <div class="support-item"><div class="support-num">4</div><span><strong>교원 역량:</strong> AI 융합교육 대학원 연계, 정보교육지원단·AI 학습공동체 운영</span></div>
+      <div class="support-item"><div class="support-num">5</div><span><strong>지역 협력:</strong> 충남형 AI교육특화도시 운영으로 시·군별 맞춤형 AI교육 생태계 조성</span></div>
+    </div>
+    <div class="phrase-box">
+      "충남형 인공지능교육은 단순한 미래형 교육이 아니라, 수업 방식과 수업 내용을 변화시키는 수업 혁신의 한 방향이다."
+    </div>
+  </div>
+</div>
+
+<!-- DAY 7 -->
+<div class="card g3" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>7</div>
+    <div class="card-title-area">
+      <div class="topic-badge">기후환경 · 생태시민교육</div>
+      <div class="card-title">기후위기 대응을 위한 지속가능한 환경교육</div>
+      <div class="card-keywords">생태시민 · 탄소중립이끎학교 · SDGs · 충남5대환경교육특구 · 생태문명</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 핵심 키워드</div>
+    <div class="keyword-grid">
+      <span class="kw star">생태시민</span><span class="kw star">생태문명</span>
+      <span class="kw star">탄소중립이끎학교(25교)</span>
+      <span class="kw star">충남5대 환경교육특구</span>
+      <span class="kw star">지속가능발전목표(SDGs)</span>
+      <span class="kw star">생태 전환 역량</span>
+      <span class="kw program">학교숲 조성</span><span class="kw program">자연생태학습장</span>
+      <span class="kw program">자원순환프로그램 운영학교</span>
+      <span class="kw program">충남학생환경회</span>
+      <span class="kw program">학생생태시민위원회</span>
+      <span class="kw program">생태문명학생기자단</span>
+      <span class="kw">1교 1환경사랑 학생동아리</span>
+      <span class="kw">교육과정 연계 생태환경교육(연간 4차시)</span>
+    </div>
+    <div class="section-title">🔷 3대 정책 방향</div>
+    <div class="policy-row">
+      <div class="policy-box">
+        <div class="pb-label">첫째: 생태환경학교 조성</div>
+        <div class="pb-items">학교숲·자연생태학습장<br>자원순환프로그램학교<br>탄소중립이끎학교 운영<br>생태환경교육 지원센터</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">둘째: 교육과정 연계</div>
+        <div class="pb-items">연간 4차시 생태환경교육<br>SDGs 수업자료 개발·보급<br>1교 1환경사랑 동아리<br>마주온 생태환경교육 자료</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">셋째: 교육공동체 역량 강화</div>
+        <div class="pb-items">충남학생환경회 운영<br>학생생태시민위원회<br>환경교육 교사지원단<br>학부모 환경동아리</div>
+      </div>
+    </div>
+    <div class="section-title">🔶 5대 지원방안</div>
+    <div class="support-list">
+      <div class="support-item"><div class="support-num">1</div><span><strong>기반 조성:</strong> 탄소중립이끎학교·학교숲·자연생태학습장으로 학교 내 생태환경 기반 구축</span></div>
+      <div class="support-item"><div class="support-num">2</div><span><strong>교육과정 연계:</strong> 연간 4차시 생태환경교육 필수 운영, SDGs 교과 연계 수업자료 적용</span></div>
+      <div class="support-item"><div class="support-num">3</div><span><strong>학생 주도성:</strong> 학생환경회·생태시민위원회·환경동아리로 학생 주도 실천 문화 조성</span></div>
+      <div class="support-item"><div class="support-num">4</div><span><strong>교원 역량:</strong> 환경교육 교사지원단, 연 15시간 이상 생태환경 역량 강화 연수</span></div>
+      <div class="support-item"><div class="support-num">5</div><span><strong>지역 협력:</strong> 충남5대 환경교육특구·지자체 연계로 지역 특색 살린 생태환경교육 생태계 구축</span></div>
+    </div>
+    <div class="phrase-box">
+      "경쟁이 아닌 협력, 배제가 아닌 포용, 속도가 아닌 방향" — 지속가능한 미래를 위한 생태시민 육성은 충남교육의 핵심 가치이다.
+    </div>
+  </div>
+</div>
+
+<!-- DAY 8 -->
+<div class="card g3" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>8</div>
+    <div class="card-title-area">
+      <div class="topic-badge">진로 · 직업교육</div>
+      <div class="card-title">진로·직업교육으로 학생 주도성 함양</div>
+      <div class="card-keywords">진로이음 · 직업계고 채움119 · 인공지능직업교육센터 · 협약형특성화고</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 핵심 키워드</div>
+    <div class="keyword-grid">
+      <span class="kw star">충남진로이력관리시스템 「진로이음」</span>
+      <span class="kw star">직업계고 채움 119(전국 최초)</span>
+      <span class="kw star">인공지능 직업교육센터</span>
+      <span class="kw star">협약형 특성화고</span>
+      <span class="kw star">직업계고 재구조화</span>
+      <span class="kw program">진로융합활동(중1 전체)</span>
+      <span class="kw program">창업가정신 함양 프로그램</span>
+      <span class="kw program">지역대학 연계 진로체험(100교)</span>
+      <span class="kw program">학교로 찾아가는 진로교육</span>
+      <span class="kw">진로설계역량</span><span class="kw">진로융합 인문학</span>
+      <span class="kw">고교학점제와 진로 연계</span>
+    </div>
+    <div class="section-title">🔷 3대 정책 방향</div>
+    <div class="policy-row">
+      <div class="policy-box">
+        <div class="pb-label">첫째: 진로설계역량 강화</div>
+        <div class="pb-items">진로융합활동 기본·특별프로그램<br>진로이음 시스템 고도화<br>진로융합 인문학 운영<br>창업가정신 함양 교육</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">둘째: 지역 연계 진로체험</div>
+        <div class="pb-items">지역대학 연계(100교)<br>학교로 찾아가는 진로교육<br>직업계고 채움119 앱<br>지역 기업 연계 실습</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">셋째: 직업계고 경쟁력 강화</div>
+        <div class="pb-items">직업계고 재구조화<br>협약형 특성화고 운영<br>AI 직업교육센터 구축<br>미래 신산업 분야 확대</div>
+      </div>
+    </div>
+    <div class="section-title">🔶 5대 지원방안</div>
+    <div class="support-list">
+      <div class="support-item"><div class="support-num">1</div><span><strong>기반 조성:</strong> 진로이음 시스템 고도화, AI 직업교육센터 구축으로 진로교육 인프라 강화</span></div>
+      <div class="support-item"><div class="support-num">2</div><span><strong>교육과정 연계:</strong> 중1 전체 대상 진로융합활동 운영, 고교학점제와 진로 연계 강화</span></div>
+      <div class="support-item"><div class="support-num">3</div><span><strong>학생 주도성:</strong> 직업계고 채움119 앱으로 학생 스스로 진로목표 설정·실행 지원</span></div>
+      <div class="support-item"><div class="support-num">4</div><span><strong>교원 역량:</strong> 진로상담 전문성 강화, 창업교육 역량 연수 확대</span></div>
+      <div class="support-item"><div class="support-num">5</div><span><strong>지역 협력:</strong> 지역대학·기업·협약형 특성화고 연계로 지역 산업 맞춤 인재 양성</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 9 -->
+<div class="card g3" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>9</div>
+    <div class="card-title-area">
+      <div class="topic-badge">돌봄 · 방과후 · 늘봄</div>
+      <div class="card-title">온동네·온마음·온종일 충남 온돌봄</div>
+      <div class="card-keywords">충남형 늘봄학교 · 거점형 돌봄교육기관 · 온돌봄 · 방과후학교</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 핵심 키워드</div>
+    <div class="keyword-grid">
+      <span class="kw star">충남형 늘봄학교</span><span class="kw star">온돌봄(온동네·온마음·온종일)</span>
+      <span class="kw star">거점형 돌봄교육기관</span>
+      <span class="kw star">초1·2학년 2시간 무상 프로그램</span>
+      <span class="kw star">초3학년 수강료 지원 확대</span>
+      <span class="kw program">방과후학교</span><span class="kw program">다보듬 돌봄</span>
+      <span class="kw program">농촌체험농장 연계 늘봄</span>
+      <span class="kw">돌봄생태계 구축</span>
+      <span class="kw">지자체 협력 돌봄</span><span class="kw">방과후 안전체계</span>
+    </div>
+    <div class="section-title">🔷 3대 정책 방향</div>
+    <div class="policy-row">
+      <div class="policy-box">
+        <div class="pb-label">첫째: 충남형 늘봄학교</div>
+        <div class="pb-items">초1·2 2시간 무상 프로그램<br>초3 수강료 지원 확대<br>농촌체험농장 연계 늘봄<br>맞춤형 늘봄 프로그램</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">둘째: 거점형 돌봄 확대</div>
+        <div class="pb-items">대학·지자체·전문기관 연계<br>거점형 돌봄교육기관 확대<br>양질의 돌봄 프로그램<br>지역 자원 연계 강화</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">셋째: 방과후 안전체계</div>
+        <div class="pb-items">방과후 참여 학생 안전체계<br>다보듬 돌봄 운영<br>돌봄생태계 구축<br>교육공동체 만족도 제고</div>
+      </div>
+    </div>
+    <div class="section-title">🔶 5대 지원방안</div>
+    <div class="support-list">
+      <div class="support-item"><div class="support-num">1</div><span><strong>기반 조성:</strong> 교육청·지자체·유관기관 협력 돌봄생태계 구축, 거점형 기관 확대</span></div>
+      <div class="support-item"><div class="support-num">2</div><span><strong>교육과정 연계:</strong> 정규수업 외 교육기회 확대, 맞춤형 늘봄 프로그램 교육과정 연계</span></div>
+      <div class="support-item"><div class="support-num">3</div><span><strong>학생 주도성:</strong> 학생 희망·흥미 중심 방과후 프로그램 선택권 보장</span></div>
+      <div class="support-item"><div class="support-num">4</div><span><strong>교원 역량:</strong> 늘봄 프로그램 기획·운영 역량 강화, 안전관리 전문성 제고</span></div>
+      <div class="support-item"><div class="support-num">5</div><span><strong>지역 협력:</strong> 지자체·대학·전문기관 협력 확대로 농촌·도시 균형 돌봄 실현</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 10 -->
+<div class="card g4" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>10</div>
+    <div class="card-title-area">
+      <div class="topic-badge">세계시민 · 다문화교육</div>
+      <div class="card-title">교육과정 연계 맞춤형 세계시민교육</div>
+      <div class="card-keywords">세계동행학교 · 유네스코학교 · 이주배경학생 · 상호문화교육</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 핵심 키워드</div>
+    <div class="keyword-grid">
+      <span class="kw star">세계동행학교</span><span class="kw star">유네스코학교(20교)</span>
+      <span class="kw star">상호문화교육</span><span class="kw star">이주배경학생</span>
+      <span class="kw star">세계시민 학생동아리(30교)</span>
+      <span class="kw star">다문화교육지원센터</span>
+      <span class="kw program">세계시민교육 선도교사</span>
+      <span class="kw program">충남형 세계시민교육 수업자료</span>
+      <span class="kw program">우즈베키스탄 초청교사</span>
+      <span class="kw program">한국어학급</span>
+      <span class="kw">교육국제화특구(천안·당진·홍성예산)</span>
+      <span class="kw">다문화 감수성</span><span class="kw">이중언어교육</span>
+    </div>
+    <div class="section-title">🔷 3대 정책 방향</div>
+    <div class="policy-row">
+      <div class="policy-box">
+        <div class="pb-label">첫째: 교육과정 연계 세계시민교육</div>
+        <div class="pb-items">다문화교육 연간 2시간 이상<br>세계시민교육 수업자료 보급<br>충남형 세계시민교육 실천<br>교사 15시간 이상 연수</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">둘째: 학생 실천력 강화</div>
+        <div class="pb-items">세계시민 학생동아리(30교)<br>유네스코학교 운영(20교)<br>세계동행학교 운영<br>국제교류 활동</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">셋째: 이주배경학생 지원</div>
+        <div class="pb-items">한국어학급 확대<br>우즈베키스탄 초청교사<br>다문화교육지원센터<br>이주배경 대안학교 설립</div>
+      </div>
+    </div>
+    <div class="section-title">🔶 5대 지원방안</div>
+    <div class="support-list">
+      <div class="support-item"><div class="support-num">1</div><span><strong>기반 조성:</strong> 다문화교육지원센터 내실화, 교육국제화특구(3개 지역) 운영 강화</span></div>
+      <div class="support-item"><div class="support-num">2</div><span><strong>교육과정 연계:</strong> 다문화교육 연간 2시간 필수 운영, 충남형 세계시민교육 수업자료 활용</span></div>
+      <div class="support-item"><div class="support-num">3</div><span><strong>학생 주도성:</strong> 유네스코학교·세계시민 학생동아리로 글로벌 실천 역량 함양</span></div>
+      <div class="support-item"><div class="support-num">4</div><span><strong>교원 역량:</strong> 세계시민교육 선도교사 운영, 최근 3년 내 15시간 이상 다문화 연수 의무화</span></div>
+      <div class="support-item"><div class="support-num">5</div><span><strong>지역 협력:</strong> 지역사회 연계 포용적 학교문화 조성, 이주배경학생 맞춤 통합지원 강화</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 3주차 ===== -->
+<div class="week-label">📙 3주차 — 안전 · 교원 · 복지 · 학교자치 · 혼합</div>
+
+<!-- DAY 11 -->
+<div class="card g4" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>11</div>
+    <div class="card-title-area">
+      <div class="topic-badge">교권보호 · 교육활동 보호</div>
+      <div class="card-title">교육활동 보호와 교권보호 종합 안전망 구축</div>
+      <div class="card-keywords">교육활동보호 종합지원팀 · 교원치유지원센터 · 회복적 생활교육</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 핵심 키워드</div>
+    <div class="keyword-grid">
+      <span class="kw star">교육활동보호 종합 안전망</span>
+      <span class="kw star">교원치유지원센터</span>
+      <span class="kw star">회복적 생활교육</span>
+      <span class="kw star">관계보듬교실</span>
+      <span class="kw program">교육활동보호 종합지원팀</span>
+      <span class="kw program">학교장 고발 의무화</span>
+      <span class="kw program">심리치유 프로그램</span>
+      <span class="kw">교육활동 침해 예방</span>
+      <span class="kw">법률·행정 지원</span><span class="kw">교원 안심환경</span>
+    </div>
+    <div class="section-title">🔷 3대 정책 방향</div>
+    <div class="policy-row">
+      <div class="policy-box">
+        <div class="pb-label">첫째: 예방체계 구축</div>
+        <div class="pb-items">교육활동 침해 예방교육<br>회복적 생활교육 확산<br>관계보듬교실 운영<br>관계중심 학교문화 조성</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">둘째: 즉각 지원체계</div>
+        <div class="pb-items">교육활동보호 종합지원팀<br>법률·행정 지원 강화<br>학교장 고발 의무 이행<br>피해 교원 즉각 분리</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">셋째: 회복·치유 지원</div>
+        <div class="pb-items">교원치유지원센터 운영<br>심리치유 프로그램<br>복직 후 지속 지원<br>교원 정신건강 지원</div>
+      </div>
+    </div>
+    <div class="section-title">🔶 5대 지원방안</div>
+    <div class="support-list">
+      <div class="support-item"><div class="support-num">1</div><span><strong>기반 조성:</strong> 교육활동보호 종합 안전망 체계 구축, 교원 안심 교육환경 조성</span></div>
+      <div class="support-item"><div class="support-num">2</div><span><strong>교육과정 연계:</strong> 회복적 생활교육을 교육과정에 반영, 관계 중심 학교문화 정착</span></div>
+      <div class="support-item"><div class="support-num">3</div><span><strong>학생 주도성:</strong> 학생 참여 학교규칙 만들기, 갈등 조정·자치 문화 형성</span></div>
+      <div class="support-item"><div class="support-num">4</div><span><strong>교원 역량:</strong> 교원치유지원센터 운영, 관계보듬교실 배움자리로 교원 회복력 강화</span></div>
+      <div class="support-item"><div class="support-num">5</div><span><strong>지역 협력:</strong> 경찰·법률기관·지자체 연계 교권보호 협력 네트워크 구축</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 12 -->
+<div class="card g4" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>12</div>
+    <div class="card-title-area">
+      <div class="topic-badge">학생 정신건강 · 심리지원</div>
+      <div class="card-title">학생 마음 성장을 위한 Wee 프로젝트와 심리지원</div>
+      <div class="card-keywords">Wee클래스 · Wee센터 · 사회정서학습 · 마음치유 · 학생맞춤통합지원</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 핵심 키워드</div>
+    <div class="keyword-grid">
+      <span class="kw star">Wee 프로젝트(클래스·센터·스쿨)</span>
+      <span class="kw star">사회정서학습(SEL)</span>
+      <span class="kw star">학생맞춤통합지원위원회</span>
+      <span class="kw star">학생맞춤통합지원 조례</span>
+      <span class="kw program">마음치유 프로그램</span>
+      <span class="kw program">충남학생지킴이 앱</span>
+      <span class="kw program">학생 자살예방(사회정서)교육</span>
+      <span class="kw">학생 정신건강 선별검사</span>
+      <span class="kw">위기학생 관리</span><span class="kw">전문상담교사</span>
+    </div>
+    <div class="section-title">🔷 3대 정책 방향</div>
+    <div class="policy-row">
+      <div class="policy-box">
+        <div class="pb-label">첫째: Wee 프로젝트 강화</div>
+        <div class="pb-items">Wee클래스 내실화<br>Wee센터 순회상담<br>위기학생 즉각 개입<br>전문상담 연계 강화</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">둘째: 예방적 정서교육</div>
+        <div class="pb-items">사회정서학습(SEL) 확대<br>학생 자살예방교육<br>마음치유 프로그램<br>충남학생지킴이 앱</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">셋째: 학생맞춤통합지원</div>
+        <div class="pb-items">학생맞춤통합지원위원회<br>복합 요인 통합 지원<br>지역사회 연계 협력<br>자동화 관리 프로그램</div>
+      </div>
+    </div>
+    <div class="section-title">🔶 5대 지원방안</div>
+    <div class="support-list">
+      <div class="support-item"><div class="support-num">1</div><span><strong>기반 조성:</strong> 학생맞춤통합지원위원회 전면 구축(2026.3.1.), 학생맞춤통합지원 조례 제정</span></div>
+      <div class="support-item"><div class="support-num">2</div><span><strong>교육과정 연계:</strong> 사회정서학습·학생 자살예방교육 교육과정 필수 반영</span></div>
+      <div class="support-item"><div class="support-num">3</div><span><strong>학생 주도성:</strong> 학생 스스로 도움 요청하는 문화 조성, 또래상담 활성화</span></div>
+      <div class="support-item"><div class="support-num">4</div><span><strong>교원 역량:</strong> 전문상담교사·담임교사 정신건강 감지 역량 강화 연수</span></div>
+      <div class="support-item"><div class="support-num">5</div><span><strong>지역 협력:</strong> 경찰청·지자체·복지기관 연계 위기학생 통합지원 네트워크 구축</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 13 -->
+<div class="card g5" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>13</div>
+    <div class="card-title-area">
+      <div class="topic-badge">학교폭력 예방 · 생활교육</div>
+      <div class="card-title">학교폭력 예방과 회복적 생활교육</div>
+      <div class="card-keywords">학교폭력 제로 · 어울림 프로그램 · 관계회복 · 또래조정</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 핵심 키워드</div>
+    <div class="keyword-grid">
+      <span class="kw star">회복적 생활교육</span><span class="kw star">어울림 프로그램</span>
+      <span class="kw star">학교폭력 전담기구</span>
+      <span class="kw star">또래조정</span>
+      <span class="kw program">관계보듬교실</span>
+      <span class="kw program">솔리언또래상담</span>
+      <span class="kw program">사이버폭력 예방교육</span>
+      <span class="kw">학교장 자체해결 제도</span>
+      <span class="kw">피해학생 치유·보호</span>
+      <span class="kw">가해학생 교육적 조치</span>
+    </div>
+    <div class="section-title">🔷 3대 정책 방향</div>
+    <div class="policy-row">
+      <div class="policy-box">
+        <div class="pb-label">첫째: 예방교육 강화</div>
+        <div class="pb-items">어울림 프로그램 운영<br>사이버폭력 예방교육<br>관계보듬교실 활성화<br>학생 정서교육 강화</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">둘째: 신속 대응체계</div>
+        <div class="pb-items">학교폭력 전담기구 운영<br>학교장 자체해결 활용<br>피해학생 즉각 보호<br>사안처리 신속 대응</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">셋째: 회복 중심 교육</div>
+        <div class="pb-items">회복적 생활교육 확산<br>또래조정·솔리언 운영<br>관계 회복 프로그램<br>가해학생 교육 조치</div>
+      </div>
+    </div>
+    <div class="section-title">🔶 5대 지원방안</div>
+    <div class="support-list">
+      <div class="support-item"><div class="support-num">1</div><span><strong>기반 조성:</strong> 학교폭력 전담기구 내실화, 회복적 생활교육 학교 문화로 정착</span></div>
+      <div class="support-item"><div class="support-num">2</div><span><strong>교육과정 연계:</strong> 어울림 프로그램·사이버폭력 예방교육 교육과정 연계 운영</span></div>
+      <div class="support-item"><div class="support-num">3</div><span><strong>학생 주도성:</strong> 솔리언또래상담·또래조정으로 학생 주도 갈등 해결 역량 강화</span></div>
+      <div class="support-item"><div class="support-num">4</div><span><strong>교원 역량:</strong> 회복적 생활교육 연수, 사안처리 전문성 강화 배움자리 운영</span></div>
+      <div class="support-item"><div class="support-num">5</div><span><strong>지역 협력:</strong> 경찰·법원·지역사회 연계 피해학생 치유·지원 안전망 구축</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 14 -->
+<div class="card g5" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>14</div>
+    <div class="card-title-area">
+      <div class="topic-badge">교육복지 · 교육격차 해소</div>
+      <div class="card-title">교육복지와 교육격차 해소</div>
+      <div class="card-keywords">교육복지우선지원사업 · 학생맞춤통합지원 · 충남온라인학교 · 농어촌 지원</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 핵심 키워드</div>
+    <div class="keyword-grid">
+      <span class="kw star">교육복지우선지원사업</span>
+      <span class="kw star">학생맞춤통합지원</span>
+      <span class="kw star">충남온라인학교</span>
+      <span class="kw star">출발선 평등</span>
+      <span class="kw program">교육급여·교육비 지원</span>
+      <span class="kw program">농어촌 소규모학교 지원</span>
+      <span class="kw">교육여건 격차 해소</span>
+      <span class="kw">공간재구조화</span>
+      <span class="kw">교육격차 해소</span><span class="kw">차별없는 보편교육</span>
+    </div>
+    <div class="section-title">🔷 3대 정책 방향</div>
+    <div class="policy-row">
+      <div class="policy-box">
+        <div class="pb-label">첫째: 교육비 지원 강화</div>
+        <div class="pb-items">교육급여·교육비 지원<br>방과후학교 수강료 지원<br>돌봄 비용 지원 확대<br>저소득층 맞춤 지원</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">둘째: 학습격차 해소</div>
+        <div class="pb-items">충남온라인학교 운영<br>농어촌 소규모학교 지원<br>학생맞춤통합지원<br>디지털 기기 보급</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">셋째: 교육환경 개선</div>
+        <div class="pb-items">공간재구조화 사업<br>신설학교 추진<br>노후시설 개선<br>미래형 학교 환경 조성</div>
+      </div>
+    </div>
+    <div class="section-title">🔶 5대 지원방안</div>
+    <div class="support-list">
+      <div class="support-item"><div class="support-num">1</div><span><strong>기반 조성:</strong> 교육복지 지원 체계 강화, 학생맞춤통합지원 조례 제정으로 법적 근거 마련</span></div>
+      <div class="support-item"><div class="support-num">2</div><span><strong>교육과정 연계:</strong> 충남온라인학교 활용 농어촌 학생 다양한 교육과정 수강 기회 보장</span></div>
+      <div class="support-item"><div class="support-num">3</div><span><strong>학생 주도성:</strong> 학생 스스로 필요한 지원 신청·활용하는 자기결정권 보장</span></div>
+      <div class="support-item"><div class="support-num">4</div><span><strong>교원 역량:</strong> 교육복지사·전문상담교사 협력체계 강화, 학생 발굴·연계 역량 제고</span></div>
+      <div class="support-item"><div class="support-num">5</div><span><strong>지역 협력:</strong> 지자체·복지기관 연계 교육복지 안전망 촘촘히 구축</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 15 -->
+<div class="card g5" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>15</div>
+    <div class="card-title-area">
+      <div class="topic-badge">특수교육 · 통합교육</div>
+      <div class="card-title">특수교육과 통합교육 내실화</div>
+      <div class="card-keywords">특수학교 설립 · 통합학급 · 개별화교육계획 · 경계선지능 · 순회교육</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 핵심 키워드</div>
+    <div class="keyword-grid">
+      <span class="kw star">특수학교 설립</span><span class="kw star">통합학급 운영</span>
+      <span class="kw star">개별화교육계획(IEP)</span>
+      <span class="kw star">경계선지능 학생 지원</span>
+      <span class="kw program">특수교육지원센터</span>
+      <span class="kw program">순회교육</span><span class="kw program">치료지원</span>
+      <span class="kw">통합교육 지원교사</span>
+      <span class="kw">장애이해교육</span><span class="kw">보조공학기기 지원</span>
+    </div>
+    <div class="section-title">🔷 3대 정책 방향</div>
+    <div class="policy-row">
+      <div class="policy-box">
+        <div class="pb-label">첫째: 특수교육 여건 개선</div>
+        <div class="pb-items">특수학교 설립 추진<br>특수학급 확충<br>순회교육 강화<br>치료지원 서비스 확대</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">둘째: 통합교육 내실화</div>
+        <div class="pb-items">통합학급 지원 강화<br>개별화교육계획 내실화<br>통합교육 지원교사 배치<br>장애이해교육 확대</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">셋째: 전문지원 체계</div>
+        <div class="pb-items">특수교육지원센터 운영<br>경계선지능 맞춤 지원<br>보조공학기기 지원<br>진로·직업교육 강화</div>
+      </div>
+    </div>
+    <div class="section-title">🔶 5대 지원방안</div>
+    <div class="support-list">
+      <div class="support-item"><div class="support-num">1</div><span><strong>기반 조성:</strong> 지역 특성 반영한 특수학교 설립, 특수학급 확충으로 교육 여건 개선</span></div>
+      <div class="support-item"><div class="support-num">2</div><span><strong>교육과정 연계:</strong> 개별화교육계획 기반 맞춤형 교육과정 운영, 통합학급 지원 내실화</span></div>
+      <div class="support-item"><div class="support-num">3</div><span><strong>학생 주도성:</strong> 특수 학생 자기결정력 함양, 진로·직업교육으로 독립적 삶 역량 강화</span></div>
+      <div class="support-item"><div class="support-num">4</div><span><strong>교원 역량:</strong> 특수교사·일반교사 협력수업 역량 강화, 통합교육 전문성 연수</span></div>
+      <div class="support-item"><div class="support-num">5</div><span><strong>지역 협력:</strong> 복지기관·의료기관 연계 치료지원 확대, 지역사회 장애인식 개선</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 4주차 ===== -->
+<div class="week-label">📕 4주차 — 혼합주제 · 고난도 복합</div>
+
+<!-- DAY 16 -->
+<div class="card g1" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>16</div>
+    <div class="card-title-area">
+      <div class="topic-badge">유아교육 · 유초연계</div>
+      <div class="card-title">유아·놀이중심 교육과정과 유·초 이음교육</div>
+      <div class="card-keywords">유초이음교육 · 놀이중심 교육과정 · 유보통합 · 다보듬 돌봄</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 핵심 키워드</div>
+    <div class="keyword-grid">
+      <span class="kw star">유·초 이음교육</span><span class="kw star">놀이중심 교육과정</span>
+      <span class="kw star">유보통합</span><span class="kw star">다보듬 돌봄</span>
+      <span class="kw program">충남형 유보통합 기반</span>
+      <span class="kw program">지역실무협의체</span>
+      <span class="kw">2022 개정 누리과정</span>
+      <span class="kw">전이와 적응 지원</span>
+      <span class="kw">유치원 방과후 과정</span>
+      <span class="kw">유아 발달 단계 맞춤 지원</span>
+    </div>
+    <div class="section-title">🔷 3대 정책 방향</div>
+    <div class="policy-row">
+      <div class="policy-box">
+        <div class="pb-label">첫째: 유아 놀이교육 강화</div>
+        <div class="pb-items">놀이중심 교육과정 운영<br>2022 개정 누리과정 적용<br>유아 발달 맞춤 지원<br>유치원 방과후 과정</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">둘째: 유·초 이음교육</div>
+        <div class="pb-items">유·초 이음교육 운영<br>입학 초기 적응 지원<br>유치원-초등 교사 협력<br>학부모 연계 교육</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">셋째: 유보통합 기반 마련</div>
+        <div class="pb-items">지역실무협의체 운영<br>충남형 유보통합 추진<br>다보듬 돌봄 운영<br>유아 안전환경 구축</div>
+      </div>
+    </div>
+    <div class="section-title">🔶 5대 지원방안</div>
+    <div class="support-list">
+      <div class="support-item"><div class="support-num">1</div><span><strong>기반 조성:</strong> 충남형 유보통합 기반 구축, 지역실무협의체 운영으로 협력체계 마련</span></div>
+      <div class="support-item"><div class="support-num">2</div><span><strong>교육과정 연계:</strong> 놀이중심 누리과정과 초등 교육과정 연계로 학습 연속성 보장</span></div>
+      <div class="support-item"><div class="support-num">3</div><span><strong>학생 주도성:</strong> 유아 스스로 탐색하는 놀이 중심 교육으로 자기주도성 기초 형성</span></div>
+      <div class="support-item"><div class="support-num">4</div><span><strong>교원 역량:</strong> 유치원-초등 교사 공동 연수·협력수업으로 이음교육 전문성 강화</span></div>
+      <div class="support-item"><div class="support-num">5</div><span><strong>지역 협력:</strong> 다보듬 돌봄·지자체 연계로 유아 안전하고 풍요로운 성장환경 조성</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 17 -->
+<div class="card g2" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>17</div>
+    <div class="card-title-area">
+      <div class="topic-badge">교원역량 · 전문성 강화</div>
+      <div class="card-title">교원 전문성 강화와 행정업무 경감</div>
+      <div class="card-keywords">학교업무최적화 · 학교지원디지털시스템 · 전문적학습공동체 · 수업나눔</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 핵심 키워드</div>
+    <div class="keyword-grid">
+      <span class="kw star">학교업무최적화</span>
+      <span class="kw star">학교지원디지털시스템</span>
+      <span class="kw star">전문적학습공동체</span>
+      <span class="kw star">수업나눔</span>
+      <span class="kw program">학교지원센터</span>
+      <span class="kw program">단위학교 사업선택제</span>
+      <span class="kw program">공통가정통신문 일괄발송</span>
+      <span class="kw">교육과정 중심 학교 운영</span>
+      <span class="kw">행정업무 경감</span><span class="kw">교원 자율 연수</span>
+    </div>
+    <div class="section-title">🔷 3대 정책 방향</div>
+    <div class="policy-row">
+      <div class="policy-box">
+        <div class="pb-label">첫째: 행정업무 경감</div>
+        <div class="pb-items">학교지원디지털시스템<br>공통가정통신문 일괄발송<br>단위학교 사업선택제<br>공문서 유통량 감축</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">둘째: 수업 전념 환경 조성</div>
+        <div class="pb-items">학교업무최적화 추진<br>학교지원센터 운영<br>교육과정 중심 운영<br>각종 행사·회의 효율화</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">셋째: 교원 전문성 강화</div>
+        <div class="pb-items">전문적학습공동체<br>수업나눔 문화 확산<br>자율성장 공개의 날<br>AI·디지털 역량 연수</div>
+      </div>
+    </div>
+    <div class="section-title">🔶 5대 지원방안</div>
+    <div class="support-list">
+      <div class="support-item"><div class="support-num">1</div><span><strong>기반 조성:</strong> 학교지원디지털시스템 고도화, 학교업무최적화 추진협의회 구성·운영</span></div>
+      <div class="support-item"><div class="support-num">2</div><span><strong>교육과정 연계:</strong> 교육과정 중심 학교 운영으로 수업과 학생지도에 전념하는 환경 조성</span></div>
+      <div class="support-item"><div class="support-num">3</div><span><strong>학생 주도성:</strong> 교원이 수업에 집중함으로써 학생 맞춤형 수업 질 향상 실현</span></div>
+      <div class="support-item"><div class="support-num">4</div><span><strong>교원 역량:</strong> 전문적학습공동체·수업나눔으로 집단 전문성 향상, AI 역량 강화 연수</span></div>
+      <div class="support-item"><div class="support-num">5</div><span><strong>지역 협력:</strong> 학교지원센터·교육지원청 통합지원으로 단위학교 행정 부담 경감</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 18 -->
+<div class="card g3" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>18</div>
+    <div class="card-title-area">
+      <div class="topic-badge">학부모 · 지역연계 · 마을공동체</div>
+      <div class="card-title">민주적 학교문화와 마을교육공동체 연계</div>
+      <div class="card-keywords">충남행복교육지구 · 마을교육공동체 · 마을교사 · 교육자치</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 핵심 키워드</div>
+    <div class="keyword-grid">
+      <span class="kw star">충남행복교육지구(15개 시·군)</span>
+      <span class="kw star">마을교육공동체</span>
+      <span class="kw star">마을교사</span><span class="kw star">교육자치</span>
+      <span class="kw star">학교자치문화</span>
+      <span class="kw program">마을교육공동체 포럼</span>
+      <span class="kw program">학교운영위원회</span>
+      <span class="kw program">교육협력 전환(충남미래교육2030)</span>
+      <span class="kw">민관학 거버넌스</span>
+      <span class="kw">지역교육 생태계</span><span class="kw">교육특구</span>
+    </div>
+    <div class="section-title">🔷 3대 정책 방향</div>
+    <div class="policy-row">
+      <div class="policy-box">
+        <div class="pb-label">첫째: 마을교육공동체 강화</div>
+        <div class="pb-items">충남행복교육지구(15개)<br>마을교사 양성·지원<br>마을교육 포럼 운영<br>지역 교육의제 발굴</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">둘째: 학교자치 내실화</div>
+        <div class="pb-items">학교운영위원회 활성화<br>단위학교 자율성 확대<br>사업선택제 운영<br>교육협력 거버넌스</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">셋째: 교육협력 생태계</div>
+        <div class="pb-items">지역-학교 연계 강화<br>교육특구 운영(4개 시범)<br>민관학 협치 체계<br>지역 자원 교육 활용</div>
+      </div>
+    </div>
+    <div class="section-title">🔶 5대 지원방안</div>
+    <div class="support-list">
+      <div class="support-item"><div class="support-num">1</div><span><strong>기반 조성:</strong> 충남행복교육지구 15개 시·군 완료로 마을교육공동체 전도적 전환 기반 구축</span></div>
+      <div class="support-item"><div class="support-num">2</div><span><strong>교육과정 연계:</strong> 마을 자원을 교육과정에 연계, 지역 기반 프로젝트 학습 확대</span></div>
+      <div class="support-item"><div class="support-num">3</div><span><strong>학생 주도성:</strong> 지역사회 문제 탐구·해결 프로젝트로 지역 기여 시민성 함양</span></div>
+      <div class="support-item"><div class="support-num">4</div><span><strong>교원 역량:</strong> 마을교사 협력 교수법, 지역자원 활용 수업 설계 역량 강화</span></div>
+      <div class="support-item"><div class="support-num">5</div><span><strong>지역 협력:</strong> 지자체·마을학교·도서관·문화기관 연계 교육협력 생태계 구축</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 19 -->
+<div class="card g4" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>19</div>
+    <div class="card-title-area">
+      <div class="topic-badge">혼합: AI교육 + 기초학력</div>
+      <div class="card-title">에듀테크 활용 기초학력 맞춤형 학습지원</div>
+      <div class="card-keywords">AI 맞춤학습 · 마주온 교육데이터 · 온채움 · 학습진단-처방 시스템</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 핵심 키워드 (두 주제 통합)</div>
+    <div class="keyword-grid">
+      <span class="kw star">마주온 교육데이터 분석 시스템</span>
+      <span class="kw star">AI 맞춤형 학습지원</span>
+      <span class="kw star">온채움·온한글·온평가</span>
+      <span class="kw star">디지털 기반 진단-지원</span>
+      <span class="kw program">에듀테크 활용 수업</span>
+      <span class="kw program">충남형 인공지능학교</span>
+      <span class="kw">학습지원 담당교원</span>
+      <span class="kw">두드림학교</span><span class="kw">인수레</span>
+      <span class="kw">맞춤학력 책임교육</span>
+    </div>
+    <div class="section-title">🔷 통합 논술 핵심 논리</div>
+    <div class="policy-row">
+      <div class="policy-box">
+        <div class="pb-label">에듀테크 기반 진단</div>
+        <div class="pb-items">온채움·온한글 디지털 진단<br>마주온 교육데이터 분석<br>학생별 학습 수준 파악<br>과학적 학습지원 근거</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">AI 맞춤형 지원</div>
+        <div class="pb-items">AI 기반 개인화 학습<br>맞춤형 학습콘텐츠 제공<br>온평가 자기주도 학습<br>즉각적 피드백 시스템</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">교원-기술 협력</div>
+        <div class="pb-items">1교실 2교사 + AI 도구<br>교원 에듀테크 역량 강화<br>데이터 기반 의사결정<br>인간적 돌봄 + AI 효율</div>
+      </div>
+    </div>
+    <div class="phrase-box">
+      AI는 모든 학생의 학습 수준을 데이터로 파악하고 맞춤형 처방을 제시하며, 교원은 그 위에서 따뜻한 관계와 정서적 지원을 더하는 협력적 교육모델이 필요하다.
+    </div>
+  </div>
+</div>
+
+<!-- DAY 20 -->
+<div class="card g4" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>20</div>
+    <div class="card-title-area">
+      <div class="topic-badge">혼합: 환경교육 + 세계시민</div>
+      <div class="card-title">생태시민·세계시민으로 성장하는 지속가능발전교육</div>
+      <div class="card-keywords">SDGs · 생태전환 · 지속가능발전교육(ESD) · 포용과 연대</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 핵심 키워드 (두 주제 통합)</div>
+    <div class="keyword-grid">
+      <span class="kw star">지속가능발전교육(ESD)</span>
+      <span class="kw star">SDGs(지속가능발전목표)</span>
+      <span class="kw star">생태시민 + 세계시민</span>
+      <span class="kw star">생태문명</span>
+      <span class="kw program">유네스코학교</span>
+      <span class="kw program">세계시민 학생동아리</span>
+      <span class="kw program">충남학생환경회</span>
+      <span class="kw">탄소중립이끎학교</span>
+      <span class="kw">생태 전환 역량</span><span class="kw">포용과 연대</span>
+    </div>
+    <div class="section-title">🔷 통합 논술 핵심 논리</div>
+    <div class="policy-row">
+      <div class="policy-box">
+        <div class="pb-label">공통 가치: 지속가능성</div>
+        <div class="pb-items">SDGs 교육 연계<br>기후위기 대응<br>생태문명 이해<br>글로벌 연대</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">생태시민 + 세계시민</div>
+        <div class="pb-items">생태 전환 역량<br>다문화 감수성<br>유네스코학교 활용<br>국제교류 + 환경실천</div>
+      </div>
+      <div class="policy-box">
+        <div class="pb-label">학생 실천 중심</div>
+        <div class="pb-items">환경동아리+세계시민동아리<br>탄소중립이끎학교<br>생태시민위원회<br>글로벌 프로젝트 활동</div>
+      </div>
+    </div>
+    <div class="phrase-box">
+      "지구는 모두의 것이며, 기후위기는 경계 없는 문제이다" — 생태시민과 세계시민의 교육은 서로 분리될 수 없으며, 지속가능한 미래를 위한 하나의 방향으로 통합되어야 한다.
+    </div>
+  </div>
+</div>
+
+<!-- ===== 5주차(마지막) ===== -->
+<div class="week-label">📒 5주차 — 혼합 심화 · 종합 정리 · 최종 점검</div>
+
+<div class="card g5" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>21</div>
+    <div class="card-title-area">
+      <div class="topic-badge">혼합: 인성 + 민주시민</div>
+      <div class="card-title">시민적 인성과 공동체 역량 — 인성교육과 민주시민교육의 통합</div>
+      <div class="card-keywords">도덕적 인성 · 시민적 인성 · 공공의 가치 · 협력적 주도성</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 통합 핵심 키워드</div>
+    <div class="keyword-grid">
+      <span class="kw star">도덕적 인성 + 시민적 인성</span>
+      <span class="kw star">협력적 주도성</span>
+      <span class="kw star">공공의 가치</span>
+      <span class="kw star">민주학교</span>
+      <span class="kw program">빛깔 있는 우리학교 인성교육</span>
+      <span class="kw program">마주 대화의 날</span>
+      <span class="kw program">학생참여예산제</span>
+      <span class="kw">회복적 생활교육</span>
+      <span class="kw">충남형 학교민주주의 지수</span>
+    </div>
+    <div class="section-title">🔷 통합 논술 핵심 논리</div>
+    <div class="support-list">
+      <div class="support-item"><div class="support-num">핵</div><span><strong>핵심 주장:</strong> 인성교육의 완성은 민주시민으로의 성장이며, 민주시민교육의 기반은 인성이다. 도덕적 인성은 '사람다움'을, 시민적 인성은 '시민다움'을 함양하는 두 축으로 연결된다.</span></div>
+    </div>
+    <div class="phrase-box">
+      충남교육청의 "협력적 주도성"은 개인의 성장(인성)과 공동체의 발전(민주시민)을 동시에 추구하는 교육철학을 담고 있다.
+    </div>
+  </div>
+</div>
+
+<div class="card g5" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>22</div>
+    <div class="card-title-area">
+      <div class="topic-badge">혼합: 진로 + AI</div>
+      <div class="card-title">AI 시대 미래직업과 진로교육 — 기술과 인간의 공존</div>
+      <div class="card-keywords">AI 직업교육센터 · 진로이음 · 채움119 · 미래직업 역량</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 통합 핵심 키워드</div>
+    <div class="keyword-grid">
+      <span class="kw star">인공지능 직업교육센터</span>
+      <span class="kw star">직업계고 채움 119</span>
+      <span class="kw star">진로이음 시스템</span>
+      <span class="kw star">협약형 특성화고</span>
+      <span class="kw program">직업계고 재구조화</span>
+      <span class="kw program">AI 융합 진로교육</span>
+      <span class="kw">미래직업 역량</span>
+      <span class="kw">창업가정신</span><span class="kw">디지털 직무역량</span>
+    </div>
+    <div class="section-title">🔷 통합 논술 핵심 논리</div>
+    <div class="support-list">
+      <div class="support-item"><div class="support-num">핵</div><span><strong>핵심 주장:</strong> AI가 대체하는 직업군이 확대됨에 따라, 학생들은 AI를 도구로 활용하여 자신만의 가치를 창출하는 '창의적 협업 역량'을 갖추어야 한다. 진로교육은 단순 직업 탐색을 넘어 AI 시대 자기주도적 삶 설계로 진화해야 한다.</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="card g1" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>23</div>
+    <div class="card-title-area">
+      <div class="topic-badge">혼합: 독서 + 기초학력</div>
+      <div class="card-title">문해력과 기초학력 — 읽기교육의 공교육 책임</div>
+      <div class="card-keywords">온독 · 사고도구어 · 문해력 · 온채움 · 책임교육학년제</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 통합 핵심 키워드</div>
+    <div class="keyword-grid">
+      <span class="kw star">온독 + 온채움 연계</span>
+      <span class="kw star">사고도구어 기반 문해력</span>
+      <span class="kw star">책임교육학년제</span>
+      <span class="kw star">충남온학력 3단계 지원망</span>
+      <span class="kw program">읽기곤란 학생 지원</span>
+      <span class="kw program">학교도서관 활성화</span>
+      <span class="kw">문해력 = 기초학력의 핵심</span>
+      <span class="kw">독서 수업 일상화</span>
+    </div>
+    <div class="section-title">🔷 통합 논술 핵심 논리</div>
+    <div class="support-list">
+      <div class="support-item"><div class="support-num">핵</div><span><strong>핵심 주장:</strong> 문해력은 기초학력의 핵심이다. 사고도구어 기반의 온독 시스템으로 과학적으로 진단하고, 온채움 시스템으로 맞춤 지원하며, 책임교육학년제로 초등 단계부터 문해력을 탄탄히 세워야 한다.</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="card g2" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>24</div>
+    <div class="card-title-area">
+      <div class="topic-badge">혼합: 돌봄 + 교육복지</div>
+      <div class="card-title">교육격차 해소를 위한 돌봄과 교육복지 통합지원</div>
+      <div class="card-keywords">온돌봄 · 학생맞춤통합지원 · 교육복지우선지원 · 출발선 평등</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 통합 핵심 키워드</div>
+    <div class="keyword-grid">
+      <span class="kw star">출발선 평등</span>
+      <span class="kw star">학생맞춤통합지원위원회</span>
+      <span class="kw star">충남형 늘봄학교</span>
+      <span class="kw star">교육복지우선지원사업</span>
+      <span class="kw program">거점형 돌봄교육기관</span>
+      <span class="kw program">다보듬 돌봄</span>
+      <span class="kw">차별없는 보편교육</span>
+      <span class="kw">복합 요인 통합 지원</span>
+    </div>
+    <div class="section-title">🔷 통합 논술 핵심 논리</div>
+    <div class="support-list">
+      <div class="support-item"><div class="support-num">핵</div><span><strong>핵심 주장:</strong> 가정 환경이나 사회적 조건에 관계없이 모든 아이가 동등한 교육 기회를 누려야 한다. 돌봄은 단순히 '맡기는 곳'이 아니라 교육복지의 연장이며, 학생맞춤통합지원과 함께 학습·복지·건강을 아우르는 총체적 지원이 이루어져야 한다.</span></div>
+    </div>
+    <div class="phrase-box">
+      "단 한 명의 아이도 포기하지 않는 교육" — 돌봄과 교육복지는 동전의 양면이며, 진정한 교육적 형평성 실현의 출발점이다.
+    </div>
+  </div>
+</div>
+
+<!-- DAY 25 — 최종 점검 -->
+<div class="card g3" onclick="toggleCard(this)">
+  <div class="card-header">
+    <div class="day-num"><div class="d">DAY</div>25</div>
+    <div class="card-title-area">
+      <div class="topic-badge">🏆 최종 종합 점검</div>
+      <div class="card-title">충남교육 핵심 표현 · 비전 · 고유 키워드 완전 정리</div>
+      <div class="card-keywords">비전 · 지표 · 목표 · 6대 역량 · 충남 고유 표현 · 논술 마무리</div>
+    </div>
+    <div class="toggle-btn">▼</div>
+  </div>
+  <div class="card-body">
+    <div class="section-title">📌 반드시 외울 충남교육 핵심 표현</div>
+    <div class="keyword-grid">
+      <span class="kw star">「행복한 학교 학생중심 충남교육」(비전)</span>
+      <span class="kw star">「삶의 주체로 함께 성장하는 세계시민」(지표)</span>
+      <span class="kw star">「협력적 주도성 확산으로 지속가능한 미래교육 실현」(정책목표)</span>
+      <span class="kw star">"단 한 명의 아이도 포기하지 않는 교육"</span>
+      <span class="kw star">"혁신교육의 대지 위에서 미래교육의 지평을 다지다"</span>
+      <span class="kw star">"경쟁이 아닌 협력, 배제가 아닌 포용, 속도가 아닌 방향"</span>
+    </div>
+    <div class="section-title">📌 6대 핵심역량 (반드시 암기)</div>
+    <div class="keyword-grid">
+      <span class="kw">자기관리 역량</span>
+      <span class="kw">창의적 문제해결 역량</span>
+      <span class="kw">협력적 소통 역량</span>
+      <span class="kw">공동체 역량</span>
+      <span class="kw">심미적 감성 역량</span>
+      <span class="kw star">생태 전환 역량</span>
+    </div>
+    <div class="section-title">📌 충남 고유 브랜드 (채점 키워드)</div>
+    <div class="keyword-grid">
+      <span class="kw star">마주온(충남 미래교육통합플랫폼)</span>
+      <span class="kw star">온독(온독지수·온생각·사고도구어)</span>
+      <span class="kw star">충남온학력 3단계 지원망</span>
+      <span class="kw star">충남 온돌봄(온동네·온마음·온종일)</span>
+      <span class="kw star">진로이음(충남진로이력관리시스템)</span>
+      <span class="kw star">직업계고 채움 119(전국 최초)</span>
+      <span class="kw star">충남형 IB학교</span>
+      <span class="kw star">손글씨 기반 AI 서논술형 환류 시스템(전국 최초)</span>
+      <span class="kw star">충남행복교육지구(15개 시·군)</span>
+      <span class="kw star">충남형 학교민주주의 지수</span>
+      <span class="kw star">충남 모험형교육과정</span>
+      <span class="kw star">충남미래교육 2030(5대 전환과제)</span>
+    </div>
+    <div class="section-title">📌 5대 정책 영역 연결 (논술 서론·결론 활용)</div>
+    <div class="policy-row">
+      <div class="policy-box" style="border-top-color:#1a4a8a">
+        <div class="pb-label">행복교육</div>
+        <div class="pb-items">배움이 즐거운<br>인성·기초학력·독서<br>교육과정 혁신</div>
+      </div>
+      <div class="policy-box" style="border-top-color:#2e7dd1">
+        <div class="pb-label">미래교육</div>
+        <div class="pb-items">모두에게 특별한<br>AI·디지털·진로<br>직업계고</div>
+      </div>
+      <div class="policy-box" style="border-top-color:#2cb5a0">
+        <div class="pb-label">시민교육</div>
+        <div class="pb-items">포용하며 함께하는<br>민주시민·세계시민<br>환경·인성</div>
+      </div>
+    </div>
+    <div class="policy-row">
+      <div class="policy-box" style="border-top-color:#c9602a">
+        <div class="pb-label">책임교육</div>
+        <div class="pb-items">안전하고 든든한<br>교권·복지·안전<br>특수교육·돌봄</div>
+      </div>
+      <div class="policy-box" style="border-top-color:#7a4ac9">
+        <div class="pb-label">지원행정</div>
+        <div class="pb-items">소통하며 협력하는<br>교원역량·행정경감<br>마을교육공동체</div>
+      </div>
+      <div class="policy-box" style="border-top-color:#c9a227">
+        <div class="pb-label">논술 마무리</div>
+        <div class="pb-items">「삶의 주체로<br>함께 성장하는<br>세계시민」 실현</div>
+      </div>
+    </div>
+    <div class="phrase-box">
+      모든 논술의 마지막 문장: "이를 통해 「삶의 주체로 함께 성장하는 세계시민」 육성이라는 충남교육의 비전이 달성될 수 있을 것이다."
+    </div>
+  </div>
+</div>
+
+</main>
+
+<div class="footer-bar">
+  <strong>충남교육청 장학사 선발 시험 · 시험일 2026.05.30</strong><br>
+  비전 「행복한 학교 학생중심 충남교육」 · 지표 「삶의 주체로 함께 성장하는 세계시민」<br>
+  정책목표 「협력적 주도성 확산으로, 지속가능한 미래교육 실현」
+</div>
+
+<script>
+function toggleCard(card) {
+  card.classList.toggle('open');
+}
+
+// ── D-day 자동 계산 ──────────────────────────────
+(function() {
+  // 시험일: 2026년 5월 30일
+  const EXAM_DATE = new Date('2026-05-30T00:00:00');
+
+  function updateDDay() {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const exam  = new Date(EXAM_DATE.getFullYear(), EXAM_DATE.getMonth(), EXAM_DATE.getDate());
+    const diffMs = exam - today;
+    const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
+
+    const badge = document.getElementById('dday-badge');
+    const title = document.getElementById('dday-title');
+
+    if (diffDays > 0) {
+      badge.textContent = 'D-' + diffDays;
+      title.textContent = 'D-' + diffDays + ' 완성';
+    } else if (diffDays === 0) {
+      badge.textContent = 'D-DAY';
+      badge.style.background = '#c94040';
+      badge.style.color = '#fff';
+      title.textContent = '시험 당일!';
+    } else {
+      badge.textContent = 'D+' + Math.abs(diffDays);
+      badge.style.background = '#8a8a8a';
+      title.textContent = '시험 완료';
+    }
+  }
+
+  updateDDay();
+})();
+</script>
+</body>
+</html>
